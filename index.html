@@ -2,387 +2,472 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Italiana Sorvetes</title>
-<link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Italiana Sorvetes</title>
+  <link id="faviconLink" rel="icon" type="image/x-icon" href="">
 
-<style>
-:root{
-  --red:#8f1d2c;
-  --red-700:#681421;
-  --green:#244b38;
-  --green-700:#173626;
-  --bg:#f7f2e9;
-  --card:#fffdf8;
-  --text:#29251f;
-  --muted:#786f64;
-  --border:#e8ddcc;
-  --gold:#b58a4b;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  font-family:Georgia,'Times New Roman',serif;
-  color:var(--text);
-  background:radial-gradient(circle at top,#fffdf8 0,#f7f2e9 52%,#f1e8da 100%);
-}
-body.cart-open{overflow:hidden}
-header{
-  padding:18px 0;
-  background:rgba(255,253,248,.97);
-  border-bottom:1px solid #d9c7aa;
-  position:sticky;
-  top:0;
-  z-index:20;
-  box-shadow:0 5px 22px rgba(55,35,20,.08);
-  backdrop-filter:blur(10px);
-}
-.container{max-width:1180px;margin:0 auto;padding:0 20px}
-.brand{display:flex;align-items:center;gap:18px}
-.logo{height:62px;width:76px;object-fit:contain}
-h1{
-  margin:0;
-  color:var(--red);
-  font-size:clamp(1.55rem,3vw,2.15rem);
-  letter-spacing:.3px;
-}
-.tagline{
-  color:var(--muted);
-  margin:5px 0 0;
-  font-family:system-ui,sans-serif;
-  font-size:.9rem;
-  letter-spacing:.04em;
-}
-.hero{margin:22px auto 0;max-width:1180px;padding:0 20px}
-.hero img{
-  width:100%;
-  height:clamp(170px,28vw,310px);
-  object-fit:cover;
-  border-radius:18px;
-  border:1px solid #d9c7aa;
-  display:block;
-  box-shadow:0 12px 30px rgba(55,35,20,.12);
-}
-main.container{padding-top:24px;padding-bottom:42px}
-.grid{display:block;margin-top:8px}
-.products{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));
-  gap:18px;
-}
-.card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:14px;
-  box-shadow:0 5px 18px rgba(55,35,20,.055);
-  transition:transform .2s ease,box-shadow .2s ease;
-}
-.card:hover{
-  transform:translateY(-3px);
-  box-shadow:0 12px 26px rgba(55,35,20,.11);
-}
-.pimg-wrap{
-  width:100%;
-  aspect-ratio:4/3;
-  background:#f5efe5;
-  border:1px solid #eee3d3;
-  border-radius:12px;
-  overflow:hidden;
-  margin-bottom:14px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.pimg{width:100%;height:100%;object-fit:contain;display:block;padding:5px}
-.title{
-  margin:0 0 7px;
-  font-size:1.12rem;
-  line-height:1.3;
-  color:#33271f;
-  min-height:2.7em;
-}
-.price{
-  color:var(--red);
-  font-family:system-ui,sans-serif;
-  font-size:1.18rem;
-  font-weight:800;
-  margin-bottom:14px;
-}
-label{
-  display:block;
-  font:600 .82rem system-ui,sans-serif;
-  color:var(--muted);
-  margin:10px 0 6px;
-}
-select,input[type="number"],input[type="text"]{
-  width:100%;
-  padding:11px 12px;
-  border:1px solid #ded2c2;
-  border-radius:9px;
-  font:.95rem system-ui,sans-serif;
-  background:#fffefa;
-  color:var(--text);
-  outline:none;
-}
-select:focus,input:focus{
-  border-color:var(--gold);
-  box-shadow:0 0 0 3px rgba(181,138,75,.14);
-}
-.row{
-  display:grid;
-  grid-template-columns:1fr 122px;
-  gap:10px;
-  margin-top:9px;
-}
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  padding:11px 14px;
-  border:0;
-  border-radius:9px;
-  cursor:pointer;
-  font:700 .88rem system-ui,sans-serif;
-  letter-spacing:.01em;
-  transition:.18s;
-}
-.btn-primary{
-  background:var(--red);
-  color:white;
-  width:100%;
-  min-height:42px;
-}
-.btn-primary:hover{background:var(--red-700);transform:translateY(-1px)}
-.btn-success{background:var(--green);color:white}
-.btn-success:hover{background:var(--green-700)}
-.btn-ghost{
-  background:transparent;
-  color:var(--red);
-  border:1px solid #c99aa0;
-}
-.cart h3{
-  margin:0 0 14px;
-  color:var(--green);
-  font-size:1.18rem;
-  line-height:1.45;
-}
-.cart-empty{
-  color:var(--muted);
-  font:.9rem system-ui,sans-serif;
-  background:#f6eee3;
-  padding:13px;
-  border-radius:9px;
-}
-.cart-items{display:flex;flex-direction:column;gap:10px;margin:10px 0}
-.cart-item{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  padding:11px;
-  border:1px solid #e9dfd1;
-  border-radius:10px;
-  background:#fff;
-}
-.cart-item small{color:var(--muted);font-family:system-ui,sans-serif}
-.cart-total{
-  display:flex;
-  justify-content:space-between;
-  font:800 1.05rem system-ui,sans-serif;
-  margin:16px 0;
-  padding-top:13px;
-  border-top:1px solid var(--border);
-}
-.cart-total span:last-child{color:var(--green)}
-.footer-note{
-  font:.82rem/1.5 system-ui,sans-serif;
-  color:var(--muted);
-  margin-top:12px;
-}
-.chip{
-  display:inline-block;
-  font:700 .68rem system-ui,sans-serif;
-  padding:5px 9px;
-  background:#f4eadb;
-  color:#805d2f;
-  border-radius:999px;
-  border:1px solid #e5d2b4;
-  vertical-align:middle;
-  white-space:nowrap;
-}
-.addr{display:flex;flex-direction:column;gap:10px;margin:12px 0}
-.addr-row{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
-.req{color:var(--red);font-weight:800}
-.error{
-  color:var(--red);
-  font:.8rem system-ui,sans-serif;
-  margin-top:4px;
-  display:none;
-}
-.is-invalid{
-  border-color:var(--red)!important;
-  box-shadow:0 0 0 3px rgba(143,29,44,.08)!important;
-}
-#checkout{flex:1}
-#clearCart{min-width:78px}
+  <style>
+    :root {
+      --red:#8f1d2c;
+      --red-700:#681421;
+      --green:#244b38;
+      --green-700:#173626;
+      --bg:#f7f2e9;
+      --card:#fffdf8;
+      --text:#29251f;
+      --muted:#786f64;
+      --border:#e8ddcc;
+      --gold:#b58a4b;
+    }
 
-/* BOTÃO FLUTUANTE DO CARRINHO */
-.cart-float-button{
-  position:fixed;
-  right:22px;
-  bottom:22px;
-  z-index:1000;
-  border:0;
-  border-radius:50px;
-  background:var(--green);
-  color:#fff;
-  padding:15px 22px;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font:700 .95rem system-ui,sans-serif;
-  cursor:pointer;
-  box-shadow:0 7px 24px rgba(23,54,38,.3);
-  transition:.2s;
-}
-.cart-float-button:hover{
-  background:var(--green-700);
-  transform:translateY(-3px);
-}
-.cart-badge{
-  background:var(--red);
-  color:#fff;
-  min-width:23px;
-  height:23px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:.75rem;
-  padding:0 5px;
-}
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
 
-/* FUNDO ESCURO */
-.cart-overlay{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.48);
-  z-index:1090;
-  opacity:0;
-  visibility:hidden;
-  transition:.3s;
-}
-.cart-overlay.open{
-  opacity:1;
-  visibility:visible;
-}
+    body {
+      margin:0;
+      font-family:Georgia,'Times New Roman',serif;
+      color:var(--text);
+      background:radial-gradient(circle at top,#fffdf8 0,#f7f2e9 52%,#f1e8da 100%);
+    }
 
-/* GAVETA LATERAL DO CARRINHO */
-aside.cart{
-  position:fixed;
-  top:0;
-  right:0;
-  width:min(460px,100%);
-  height:100dvh;
-  overflow-y:auto;
-  z-index:1100;
-  background:#fffdf8;
-  border-left:1px solid #ddcfbb;
-  border-radius:0;
-  padding:24px;
-  box-shadow:-10px 0 35px rgba(0,0,0,.16);
-  transform:translateX(105%);
-  transition:transform .32s ease;
-}
-aside.cart.open{transform:translateX(0)}
-.cart-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:18px;
-}
-.cart-close{
-  width:38px;
-  height:38px;
-  border:0;
-  border-radius:50%;
-  background:#f3e9df;
-  color:var(--red);
-  font-size:1.5rem;
-  cursor:pointer;
-  flex-shrink:0;
-}
-.cart-close:hover{background:#ead8c8}
-.cart-actions{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-.cart-actions button{min-height:44px}
+    body.cart-open { overflow:hidden; }
 
-@media(max-width:600px){
-  header{padding:13px 0}
-  .container{padding-left:14px;padding-right:14px}
-  .logo{height:52px;width:60px}
-  .brand{gap:12px}
-  .tagline{font-size:.78rem}
-  .hero{padding:0 14px;margin-top:14px}
-  .hero img{height:175px;border-radius:13px}
-  main.container{padding-top:16px}
-  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .card{padding:10px;border-radius:13px}
-  .pimg-wrap{aspect-ratio:1/1;margin-bottom:10px}
-  .title{font-size:.95rem;min-height:2.5em}
-  .price{font-size:1.02rem;margin-bottom:8px}
-  .row{grid-template-columns:1fr;gap:7px}
-  .row .btn{min-height:40px}
-  select,input[type="number"],input[type="text"]{
-    padding:9px;
-    font-size:.88rem;
-  }
-  .btn{font-size:.8rem;padding:10px}
-  .addr-row{grid-template-columns:1fr}
-  aside.cart{padding:18px}
-  .cart-float-button{
-    right:14px;
-    bottom:14px;
-    padding:13px 18px;
-  }
-}
-@media(max-width:360px){
-  .products{grid-template-columns:1fr}
-}
-</style>
+    header {
+      padding:18px 0;
+      background:rgba(255,253,248,.97);
+      border-bottom:1px solid #d9c7aa;
+      position:sticky;
+      top:0;
+      z-index:20;
+      box-shadow:0 5px 22px rgba(55,35,20,.08);
+      backdrop-filter:blur(10px);
+    }
+
+    .container {
+      max-width:1180px;
+      margin:0 auto;
+      padding:0 20px;
+    }
+
+    .brand { display:flex; align-items:center; gap:18px; }
+    .logo { height:62px; width:76px; object-fit:contain; }
+
+    h1 {
+      margin:0;
+      color:var(--red);
+      font-size:clamp(1.55rem,3vw,2.15rem);
+      letter-spacing:.3px;
+    }
+
+    .tagline {
+      color:var(--muted);
+      margin:5px 0 0;
+      font-family:system-ui,sans-serif;
+      font-size:.9rem;
+      letter-spacing:.04em;
+    }
+
+    .hero {
+      margin:22px auto 0;
+      max-width:1180px;
+      padding:0 20px;
+    }
+
+    .hero img {
+      width:100%;
+      height:clamp(170px,28vw,310px);
+      object-fit:cover;
+      border-radius:18px;
+      border:1px solid #d9c7aa;
+      display:block;
+      box-shadow:0 12px 30px rgba(55,35,20,.12);
+    }
+
+    main.container { padding-top:24px; padding-bottom:42px; }
+
+    .products {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));
+      gap:18px;
+      margin-top:8px;
+    }
+
+    .card {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:17px;
+      padding:14px;
+      box-shadow:0 5px 18px rgba(55,35,20,.055);
+      transition:transform .2s ease,box-shadow .2s ease;
+    }
+
+    .card:hover {
+      transform:translateY(-3px);
+      box-shadow:0 12px 26px rgba(55,35,20,.11);
+    }
+
+    .pimg-wrap {
+      width:100%;
+      aspect-ratio:4/3;
+      background:#f5efe5;
+      border:1px solid #eee3d3;
+      border-radius:12px;
+      overflow:hidden;
+      margin-bottom:14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .pimg {
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+      padding:5px;
+    }
+
+    .title {
+      margin:0 0 7px;
+      font-size:1.12rem;
+      line-height:1.3;
+      color:#33271f;
+      min-height:2.7em;
+    }
+
+    .price {
+      color:var(--red);
+      font-family:system-ui,sans-serif;
+      font-size:1.18rem;
+      font-weight:800;
+      margin-bottom:14px;
+    }
+
+    label {
+      display:block;
+      font:600 .82rem system-ui,sans-serif;
+      color:var(--muted);
+      margin:10px 0 6px;
+    }
+
+    select,
+    input[type="number"],
+    input[type="text"] {
+      width:100%;
+      padding:11px 12px;
+      border:1px solid #ded2c2;
+      border-radius:9px;
+      font:.95rem system-ui,sans-serif;
+      background:#fffefa;
+      color:var(--text);
+      outline:none;
+    }
+
+    select:focus,
+    input:focus {
+      border-color:var(--gold);
+      box-shadow:0 0 0 3px rgba(181,138,75,.14);
+    }
+
+    .row {
+      display:grid;
+      grid-template-columns:1fr 122px;
+      gap:10px;
+      margin-top:9px;
+    }
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:11px 14px;
+      border:0;
+      border-radius:9px;
+      cursor:pointer;
+      font:700 .88rem system-ui,sans-serif;
+      letter-spacing:.01em;
+      transition:.18s;
+    }
+
+    .btn-primary {
+      background:var(--red);
+      color:white;
+      width:100%;
+      min-height:42px;
+    }
+
+    .btn-primary:hover { background:var(--red-700); }
+
+    .btn-success {
+      background:var(--green);
+      color:white;
+    }
+
+    .btn-success:hover { background:var(--green-700); }
+
+    .btn-ghost {
+      background:transparent;
+      color:var(--red);
+      border:1px solid #c99aa0;
+    }
+
+    /* BOTÃO FLUTUANTE DO CARRINHO */
+    .cart-toggle {
+      position:fixed;
+      right:22px;
+      bottom:22px;
+      z-index:90;
+      border:0;
+      border-radius:50px;
+      padding:15px 21px;
+      background:var(--green);
+      color:#fff;
+      font:700 .95rem system-ui,sans-serif;
+      box-shadow:0 8px 25px rgba(23,54,38,.3);
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      transition:.2s;
+    }
+
+    .cart-toggle:hover {
+      background:var(--green-700);
+      transform:translateY(-2px);
+    }
+
+    .cart-count {
+      min-width:23px;
+      height:23px;
+      padding:0 6px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:50px;
+      background:#fff;
+      color:var(--red);
+      font-size:.78rem;
+      font-weight:800;
+    }
+
+    /* FUNDO ESCURO */
+    .cart-overlay {
+      position:fixed;
+      inset:0;
+      z-index:100;
+      background:rgba(20,15,12,.55);
+      opacity:0;
+      visibility:hidden;
+      transition:.25s;
+    }
+
+    .cart-overlay.open {
+      opacity:1;
+      visibility:visible;
+    }
+
+    /* GAVETA LATERAL DO CARRINHO */
+    aside.cart {
+      position:fixed;
+      z-index:110;
+      top:0;
+      right:0;
+      width:min(440px,100%);
+      height:100dvh;
+      overflow-y:auto;
+      background:#fffdf8;
+      border-left:1px solid #ddcfbb;
+      padding:22px;
+      box-shadow:-12px 0 35px rgba(30,20,10,.18);
+      transform:translateX(105%);
+      transition:transform .3s ease;
+      border-radius:0;
+    }
+
+    aside.cart.open { transform:translateX(0); }
+
+    .cart-header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:16px;
+      padding-bottom:14px;
+      border-bottom:1px solid var(--border);
+    }
+
+    .cart h3 {
+      margin:0;
+      color:var(--green);
+      font-size:1.18rem;
+      line-height:1.45;
+    }
+
+    .cart-close {
+      border:0;
+      background:#f3e9dc;
+      color:var(--red);
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      font-size:1.3rem;
+      cursor:pointer;
+      flex-shrink:0;
+    }
+
+    .cart-empty {
+      color:var(--muted);
+      font:.9rem system-ui,sans-serif;
+      background:#f6eee3;
+      padding:13px;
+      border-radius:9px;
+    }
+
+    .cart-items {
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin:10px 0;
+    }
+
+    .cart-item {
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding:11px;
+      border:1px solid #e9dfd1;
+      border-radius:10px;
+      background:#fff;
+    }
+
+    .cart-item small {
+      color:var(--muted);
+      font-family:system-ui,sans-serif;
+    }
+
+    .cart-total {
+      display:flex;
+      justify-content:space-between;
+      font:800 1.05rem system-ui,sans-serif;
+      margin:16px 0;
+      padding-top:13px;
+      border-top:1px solid var(--border);
+    }
+
+    .cart-total span:last-child { color:var(--green); }
+
+    .footer-note {
+      font:.82rem/1.5 system-ui,sans-serif;
+      color:var(--muted);
+      margin-top:12px;
+    }
+
+    .chip {
+      display:inline-block;
+      font:700 .68rem system-ui,sans-serif;
+      padding:5px 9px;
+      background:#f4eadb;
+      color:#805d2f;
+      border-radius:999px;
+      border:1px solid #e5d2b4;
+      vertical-align:middle;
+      white-space:nowrap;
+    }
+
+    .addr {
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin:12px 0;
+    }
+
+    .addr-row {
+      display:grid;
+      grid-template-columns:1fr 1.3fr;
+      gap:10px;
+    }
+
+    .req { color:var(--red); font-weight:800; }
+
+    .error {
+      color:var(--red);
+      font:.8rem system-ui,sans-serif;
+      margin-top:4px;
+      display:none;
+    }
+
+    .is-invalid {
+      border-color:var(--red)!important;
+      box-shadow:0 0 0 3px rgba(143,29,44,.08)!important;
+    }
+
+    #checkout { flex:1; }
+    #clearCart { min-width:78px; }
+
+    @media(max-width:600px) {
+      header { padding:13px 0; }
+      .container { padding-left:14px; padding-right:14px; }
+      .logo { height:52px; width:60px; }
+      .brand { gap:12px; }
+      .tagline { font-size:.78rem; }
+      .hero { padding:0 14px; margin-top:14px; }
+      .hero img { height:175px; border-radius:13px; }
+      main.container { padding-top:16px; }
+
+      .products {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+      }
+
+      .card { padding:10px; border-radius:13px; }
+      .pimg-wrap { aspect-ratio:1/1; margin-bottom:10px; }
+      .title { font-size:.95rem; min-height:2.5em; }
+      .price { font-size:1.02rem; margin-bottom:8px; }
+      .row { grid-template-columns:1fr; gap:7px; }
+      .row .btn { min-height:40px; }
+
+      select,
+      input[type="number"],
+      input[type="text"] {
+        padding:9px;
+        font-size:.88rem;
+      }
+
+      .btn { font-size:.8rem; padding:10px; }
+      aside.cart { padding:17px; }
+      .addr-row { grid-template-columns:1fr; }
+      .cart-toggle { right:14px; bottom:14px; padding:13px 17px; }
+    }
+
+    @media(max-width:360px) {
+      .products { grid-template-columns:1fr; }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <div class="container">
-    <div class="brand">
-      <img id="logoImg" class="logo" src="./logo.png"
-           alt="Logo Italiana Sorvetes"
-           onerror="this.style.display='none'">
-      <div>
-        <h1>🍨 Italiana Sorvetes</h1>
-        <p class="tagline">Sabor e tradição italiana em cada colher</p>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <img id="logoImg" class="logo" src="" alt="Logo Italiana Sorvetes"
+             onerror="this.style.display='none'">
+        <div>
+          <h1>🍨 Italiana Sorvetes</h1>
+          <p class="tagline">Sabor e tradição italiana em cada colher</p>
+        </div>
       </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<section class="hero">
-  <img id="heroImg" src="./hero.jpg"
-       alt="Banner Italiana Sorvetes"
-       onerror="this.style.display='none'">
-</section>
+  <section class="hero">
+    <img id="heroImg" src="" alt="Banner Italiana Sorvetes"
+         onerror="this.style.display='none'">
+  </section>
 
-<main class="container">
-  <div class="grid">
+  <main class="container">
     <section>
       <div style="margin:0 0 17px;padding:0 2px">
         <div style="font:700 .72rem system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b58a4b">
@@ -398,461 +483,506 @@ aside.cart.open{transform:translateX(0)}
 
       <div class="products" id="products"></div>
     </section>
-  </div>
-</main>
+  </main>
 
-<!-- FUNDO DO CARRINHO -->
-<div class="cart-overlay" id="cartOverlay"></div>
+  <footer style="border-top:1px solid #ddcfbb;background:#fffdf8;padding:20px;text-align:center;color:#786f64;font:.82rem system-ui,sans-serif">
+    <strong style="color:#8f1d2c">Italiana Sorvetes</strong>
+    · Sabor e tradição em cada colher
+  </footer>
 
-<!-- BOTÃO FLUTUANTE -->
-<button class="cart-float-button" id="openCart" type="button">
-  🛒 Meu carrinho
-  <span class="cart-badge" id="cartBadge">0</span>
-</button>
+  <!-- BOTÃO PARA ABRIR O CARRINHO -->
+  <button class="cart-toggle" id="openCart" type="button">
+    🛒 Meu carrinho
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
 
-<!-- CARRINHO LATERAL -->
-<aside class="cart" id="cart" aria-hidden="true">
-  <div class="cart-header">
-    <div>
+  <!-- FUNDO ESCURO -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- CARRINHO LATERAL -->
+  <aside class="cart" id="cart">
+    <div class="cart-header">
       <h3>🛒 Carrinho de Compras</h3>
+      <button class="cart-close" id="closeCart" type="button" aria-label="Fechar carrinho">
+        ×
+      </button>
+    </div>
+
+    <div style="margin-bottom:14px">
       <span class="chip">Frete a combinar</span>
     </div>
-    <button class="cart-close" id="closeCart"
-            type="button" aria-label="Fechar carrinho">×</button>
-  </div>
 
-  <div id="cartBody">
-    <p class="cart-empty">Seu carrinho está vazio.</p>
-  </div>
-
-  <div class="cart-total">
-    <span>Total</span>
-    <span id="cartTotal">R$ 0,00</span>
-  </div>
-
-  <div>
-    <label for="clienteNome">Nome do Cliente <span class="req">*</span></label>
-    <input type="text" id="clienteNome"
-           placeholder="Digite seu nome completo"
-           aria-required="true">
-    <div id="clienteNomeError" class="error">
-      Nome do cliente é obrigatório.
+    <div id="cartBody">
+      <p class="cart-empty">Seu carrinho está vazio.</p>
     </div>
-  </div>
 
-  <div>
-    <label for="addrLogradouro">Endereço de entrega <span class="req">*</span></label>
-    <input type="text" id="addrLogradouro"
-           placeholder="Rua, avenida, lote, complemento..."
-           aria-required="true">
-    <div id="enderecoError" class="error">
-      Endereço de entrega é obrigatório.
-    </div>
-  </div>
-
-  <div class="addr-row">
-    <div>
-      <label for="addrNumero">Número <span class="req">*</span></label>
-      <input type="text" id="addrNumero" placeholder="Ex.: 123"
-             aria-required="true">
-      <div id="numeroError" class="error">Número é obrigatório.</div>
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">R$ 0,00</span>
     </div>
 
     <div>
-      <label for="addrReferencia">Ponto de referência <span class="req">*</span></label>
-      <input type="text" id="addrReferencia"
-             placeholder="Próximo ao posto ou padaria"
-             aria-required="true">
-      <div id="refError" class="error">
-        Ponto de referência é obrigatório.
+      <label for="clienteNome">Nome do Cliente <span class="req">*</span></label>
+      <input type="text" id="clienteNome" placeholder="Digite seu nome completo" aria-required="true">
+      <div id="clienteNomeError" class="error">Nome do cliente é obrigatório.</div>
+    </div>
+
+    <div>
+      <label for="addrLogradouro">Endereço de entrega <span class="req">*</span></label>
+      <input type="text" id="addrLogradouro" placeholder="Rua, avenida, lote, complemento..." aria-required="true">
+      <div id="enderecoError" class="error">Endereço de entrega é obrigatório.</div>
+    </div>
+
+    <div class="addr-row">
+      <div>
+        <label for="addrNumero">Número <span class="req">*</span></label>
+        <input type="text" id="addrNumero" placeholder="Ex.: 123" aria-required="true">
+        <div id="numeroError" class="error">Número é obrigatório.</div>
+      </div>
+
+      <div>
+        <label for="addrReferencia">Ponto de referência <span class="req">*</span></label>
+        <input type="text" id="addrReferencia" placeholder="Ex.: Próximo ao posto X ou padaria Y" aria-required="true">
+        <div id="refError" class="error">Ponto de referência é obrigatório.</div>
       </div>
     </div>
-  </div>
 
-  <div class="cart-actions">
-    <button class="btn btn-ghost" id="clearCart" type="button">
-      Limpar
-    </button>
-    <button class="btn btn-success" id="checkout" type="button">
-      Finalizar pedido via WhatsApp
-    </button>
-  </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:15px">
+      <button class="btn btn-ghost" id="clearCart" type="button">Limpar</button>
+      <button class="btn btn-success" id="checkout" type="button">
+        Finalizar pedido via WhatsApp
+      </button>
+    </div>
 
-  <p class="footer-note">
-    Confirme sabores e dados de entrega antes de finalizar 😉
-  </p>
-</aside>
+    <p class="footer-note">
+      Confirme sabores e dados de entrega antes de finalizar 😉
+    </p>
+  </aside>
 
-<footer style="border-top:1px solid #ddcfbb;background:#fffdf8;padding:20px;text-align:center;color:#786f64;font:.82rem system-ui,sans-serif">
-  <strong style="color:#8f1d2c">Italiana Sorvetes</strong>
-  · Sabor e tradição em cada colher
-</footer>
+  <script>
+    const WHATSAPP_NUMBER = '5521964816872';
+    const CURRENCY = new Intl.NumberFormat('pt-BR', {
+      style:'currency',
+      currency:'BRL'
+    });
 
-<script>
-const WHATSAPP_NUMBER = '5521964816872';
+    // ---- IMAGENS ----
+    const imagens = {
+      logo: './logo.png',
+      hero: './hero.jpg',
+      favicon: './favicon.ico',
+      sorvete5: './sorvete-5l.png',
+      sorvete10: './sorvete-10l.png',
+      copos250: './copos-250ml.png',
+      sorvete2: './sorvete-2l.png',
+      copos500: './copos-500ml.png',
+      picoleTrad: './picole-tradicional.png',
+      picoleSkimo: './picole-skimo.png',
+      acai2: './acai-2l.png',
+      acai5: './acai-5l.png',
+      acai10: './acai-10l.png',
+      copos250acai: './Designer (2).png'
+    };
 
-const CURRENCY = new Intl.NumberFormat('pt-BR',{
-  style:'currency',
-  currency:'BRL'
-});
+    // ---- APLICAR LOGO, BANNER E FAVICON ----
+    (function applyBrandImages() {
+      const fav = document.getElementById('faviconLink');
+      const logo = document.getElementById('logoImg');
+      const hero = document.getElementById('heroImg');
 
-// IMAGENS ORIGINAIS
-const imagens = {
-  logo:'./logo.png',
-  hero:'./hero.jpg',
-  favicon:'./favicon.ico',
-  sorvete5:'./sorvete-5l.png',
-  sorvete10:'./sorvete-10l.png',
-  copos250:'./copos-250ml.png',
-  sorvete2:'./sorvete-2l.png',
-  copos500:'./copos-500ml.png',
-  picoleTrad:'./picole-tradicional.png',
-  picoleSkimo:'./picole-skimo.png',
-  acai2:'./acai-2l.png',
-  acai5:'./acai-5l.png',
-  acai10:'./acai-10l.png',
-  copos250acai:'./Designer (2).png'
-};
+      if (imagens.favicon) fav.href = imagens.favicon;
+      if (imagens.logo) logo.src = imagens.logo;
+      if (imagens.hero) hero.src = imagens.hero;
+    })();
 
-// SABORES
-const saboresComuns = [
-  'Napolitano','Flocos','Creme','Morango','Chocolate',
-  'Chocolate Trufado','Passas ao rum','Torta alemã',
-  'Torta de limão','Maracujá','Ferrero Rocher',
-  'Rafaello','Frutas Vermelhas','Leitinho Trufado',
-  'Sensação','Baunilha','Maracuja Skimo'
-];
+    // ---- SABORES ----
+    const saboresComuns = [
+      'Napolitano','Flocos','Creme','Morango','Chocolate','Chocolate Trufado',
+      'Passas ao rum','Torta alemã','Torta de limão','Maracujá','Ferrero Rocher',
+      'Rafaello','Frutas Vermelhas','Leitinho Trufado','Sensação','Baunilha','Maracuja Skimo'
+    ];
 
-const saboresCopos = [
-  'Coco','Chocolate','Morango','Creme','Flocos',
-  'Sundae','Maracujá','Napolitano','Galak','Passas ao rum'
-];
+    const saboresCopos = [
+      'Coco','Chocolate','Morango','Creme','Flocos','Sundae',
+      'Maracujá','Napolitano','Galak','Passas ao rum'
+    ];
 
-const saboresPicoleTrad = [
-  'Abacate','Abacaxi','Abóbora com coco','Açaí',
-  'Amendoim','Banana com aveia','Blue ice','Brigadeiro',
-  'Chocolate','Coco','Cupuaçu','Flocos','Goiaba',
-  'Graviola','Leite condensado','Limão','Manga',
-  'Maracujá','Milho verde','Morango','Passas ao rum',
-  'Queijo','Tapioca','Tutti frutti','Uva'
-];
+    const saboresPicoleTrad = [
+      'Abacate','Abacaxi','Abóbora com coco','Açaí','Amendoim',
+      'Banana com aveia','Blue ice','Brigadeiro','Chocolate','Coco',
+      'Cupuaçu','Flocos','Goiaba','Graviola','Leite condensado',
+      'Limão','Manga','Maracujá','Milho verde','Morango',
+      'Passas ao rum','Queijo','Tapioca','Tutti frutti','Uva'
+    ];
 
-const saboresSkimo = ['Brigadeiro','Coco','Morango','Maracujá'];
-const saboresAcai = ['Banana','Morango','Natural'];
-const saboresAcai2 = ['Banana','Morango'];
+    const saboresSkimo = ['Brigadeiro','Coco','Morango','Maracujá'];
+    const saboresAcai = ['Banana','Morango','Natural'];
+    const saboresAcai2 = ['Banana','Morango'];
 
-// CATÁLOGO COMPLETO
-const catalogo = [
-  {id:'sorvete5',nome:'Sorvete 5 Litros',preco:50,sabores:saboresComuns},
-  {id:'sorvete10',nome:'Sorvete 10 Litros',preco:88,sabores:saboresComuns},
-  {id:'copos250',nome:'Sorvete em Copos – 250ml (12 un.)',preco:35.20,sabores:saboresCopos},
-  {id:'sorvete2',nome:'Sorvete 2 Litros',preco:25,sabores:saboresComuns},
-  {id:'copos500',nome:'Sorvete em Copos – 500ml (8 un.)',preco:35.20,sabores:saboresCopos},
-  {id:'picoleTrad',nome:'Picolé Tradicional – Caixa c/ 20',preco:22,sabores:saboresPicoleTrad},
-  {id:'picoleSkimo',nome:'Picolé Skimo – Caixa c/ 18',preco:38,sabores:saboresSkimo},
-  {id:'acai2',nome:'Açaí – 2 Litros',preco:25,sabores:saboresAcai2},
-  {id:'acai5',nome:'Açaí – 5 Litros',preco:50,sabores:saboresAcai},
-  {id:'acai10',nome:'Açaí – 10 Litros',preco:90,sabores:saboresAcai},
-  {id:'copos250acai',nome:'Açaí em Copos – 250ml (12 un.)',preco:38,sabores:saboresAcai2}
-];
+    // ---- CATÁLOGO DE PRODUTOS ----
+    const catalogo = [
+      { id:'sorvete5', nome:'Sorvete 5 Litros', preco:50, sabores:saboresComuns },
+      { id:'sorvete10', nome:'Sorvete 10 Litros', preco:88, sabores:saboresComuns },
+      { id:'copos250', nome:'Sorvete em Copos – 250ml (12 un.)', preco:35.20, sabores:saboresCopos },
+      { id:'sorvete2', nome:'Sorvete 2 Litros', preco:25, sabores:saboresComuns },
+      { id:'copos500', nome:'Sorvete em Copos – 500ml (8 un.)', preco:35.20, sabores:saboresCopos },
+      { id:'picoleTrad', nome:'Picolé Tradicional – Caixa c/ 20', preco:22, sabores:saboresPicoleTrad },
+      { id:'picoleSkimo', nome:'Picolé Skimo – Caixa c/ 18', preco:38, sabores:saboresSkimo },
+      { id:'acai2', nome:'Açaí – 2 Litros', preco:25, sabores:saboresAcai2 },
+      { id:'acai5', nome:'Açaí – 5 Litros', preco:50, sabores:saboresAcai },
+      { id:'acai10', nome:'Açaí – 10 Litros', preco:90, sabores:saboresAcai },
+      { id:'copos250acai', nome:'Açaí em Copos – 250ml (12 un.)', preco:38, sabores:saboresAcai2 }
+    ];
 
-let carrinho = [];
+    let carrinho = [];
 
-// CONTROLES DO CARRINHO
-const cart = document.getElementById('cart');
-const overlay = document.getElementById('cartOverlay');
+    // ---- CONTROLE DA ABA DO CARRINHO ----
+    function abrirCarrinho() {
+      document.getElementById('cart').classList.add('open');
+      document.getElementById('cartOverlay').classList.add('open');
+      document.body.classList.add('cart-open');
+    }
 
-function abrirCarrinho(){
-  cart.classList.add('open');
-  overlay.classList.add('open');
-  cart.setAttribute('aria-hidden','false');
-  document.body.classList.add('cart-open');
-}
+    function fecharCarrinho() {
+      document.getElementById('cart').classList.remove('open');
+      document.getElementById('cartOverlay').classList.remove('open');
+      document.body.classList.remove('cart-open');
+    }
 
-function fecharCarrinho(){
-  cart.classList.remove('open');
-  overlay.classList.remove('open');
-  cart.setAttribute('aria-hidden','true');
-  document.body.classList.remove('cart-open');
-}
+    document.getElementById('openCart').addEventListener('click', abrirCarrinho);
+    document.getElementById('closeCart').addEventListener('click', fecharCarrinho);
+    document.getElementById('cartOverlay').addEventListener('click', fecharCarrinho);
 
-document.getElementById('openCart').addEventListener('click',abrirCarrinho);
-document.getElementById('closeCart').addEventListener('click',fecharCarrinho);
-overlay.addEventListener('click',fecharCarrinho);
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') fecharCarrinho();
+    });
 
-document.addEventListener('keydown',e=>{
-  if(e.key === 'Escape') fecharCarrinho();
-});
+    // ---- RENDERIZAÇÃO DE PRODUTOS ----
+    function renderProdutos() {
+      const wrap = document.getElementById('products');
+      wrap.innerHTML = '';
 
-// RENDERIZAÇÃO DOS PRODUTOS
-function renderProdutos(){
-  const wrap = document.getElementById('products');
-  wrap.innerHTML = '';
+      catalogo.forEach(prod => {
+        const card = document.createElement('div');
+        card.className = 'card';
 
-  catalogo.forEach(prod=>{
-    const card = document.createElement('div');
-    card.className = 'card';
+        const srcImg = imagens[prod.id] || '';
 
-    const srcImg = imagens[prod.id] || '';
+        const imgHtml = srcImg
+          ? '<img class="pimg" src="' + srcImg + '" alt="Foto de ' + prod.nome + '">'
+          : '<span>Imagem não configurada</span>';
 
-    const imgHtml = srcImg
-      ? '<img class="pimg" src="'+srcImg+'" alt="Foto de '+prod.nome+'">'
-      : '<span>Imagem não configurada</span>';
+        card.innerHTML =
+          '<div class="pimg-wrap">' + imgHtml + '</div>' +
+          '<h4 class="title">' + prod.nome + '</h4>' +
+          '<div class="price">' + CURRENCY.format(prod.preco) + '</div>' +
 
-    card.innerHTML =
-      '<div class="pimg-wrap">'+imgHtml+'</div>'+
-      '<h4 class="title">'+prod.nome+'</h4>'+
-      '<div class="price">'+CURRENCY.format(prod.preco)+'</div>'+
-      '<label for="sabor-'+prod.id+'">Sabor</label>'+
-      '<select id="sabor-'+prod.id+'">'+
-        prod.sabores.map(s=>'<option value="'+s+'">'+s+'</option>').join('')+
-      '</select>'+
-      '<div class="row">'+
-        '<div>'+
-          '<label for="qtd-'+prod.id+'">Quantidade</label>'+
-          '<input type="number" id="qtd-'+prod.id+'" min="1" value="1">'+
-        '</div>'+
-        '<div style="display:flex;align-items:flex-end">'+
-          '<button class="btn btn-primary" data-add="'+prod.id+'">Adicionar</button>'+
-        '</div>'+
-      '</div>';
+          '<label for="sabor-' + prod.id + '">Sabor</label>' +
+          '<select id="sabor-' + prod.id + '">' +
+            prod.sabores.map(s => '<option value="' + s + '">' + s + '</option>').join('') +
+          '</select>' +
 
-    wrap.appendChild(card);
-  });
+          '<div class="row">' +
+            '<div>' +
+              '<label for="qtd-' + prod.id + '">Quantidade</label>' +
+              '<input type="number" id="qtd-' + prod.id + '" min="1" value="1">' +
+            '</div>' +
+            '<div style="display:flex;align-items:flex-end;">' +
+              '<button class="btn btn-primary" data-add="' + prod.id + '" type="button">Adicionar</button>' +
+            '</div>' +
+          '</div>';
 
-  wrap.querySelectorAll('[data-add]').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      const id = btn.getAttribute('data-add');
-      const prod = catalogo.find(p=>p.id===id);
-      const sabor = document.getElementById('sabor-'+id).value;
-      const qtd = parseInt(document.getElementById('qtd-'+id).value || '0',10);
+        wrap.appendChild(card);
+      });
 
-      if(!qtd || qtd<1){
-        alert('Informe uma quantidade válida.');
-        return;
-      }
+      wrap.querySelectorAll('[data-add]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-add');
+          const prod = catalogo.find(p => p.id === id);
+          const sabor = document.getElementById('sabor-' + id).value;
+          const qtd = parseInt(
+            document.getElementById('qtd-' + id).value || '0',
+            10
+          );
 
-      const key = id+'|'+sabor;
-      const existente = carrinho.find(i=>i.key===key);
+          if (!qtd || qtd < 1) {
+            alert('Informe uma quantidade válida.');
+            return;
+          }
 
-      if(existente){
-        existente.qtd += qtd;
-      }else{
-        carrinho.push({
-          key,
-          id,
-          nome:prod.nome,
-          sabor,
-          preco:Number(prod.preco),
-          qtd:Number(qtd)
+          const key = id + '|' + sabor;
+          const existente = carrinho.find(i => i.key === key);
+
+          if (existente) {
+            existente.qtd += qtd;
+          } else {
+            carrinho.push({
+              key,
+              id,
+              nome:prod.nome,
+              sabor,
+              preco:Number(prod.preco),
+              qtd:Number(qtd)
+            });
+          }
+
+          // Atualiza o carrinho e o contador.
+          // IMPORTANTE: não abre a aba automaticamente.
+          renderCarrinho();
+
+          btn.textContent = 'Adicionado ✓';
+          setTimeout(() => {
+            btn.textContent = 'Adicionar';
+          }, 1200);
         });
-      }
+      });
+    }
 
-      renderCarrinho();
-      abrirCarrinho();
-    });
-  });
-}
+    // ---- RENDERIZAÇÃO DO CARRINHO ----
+    function renderCarrinho() {
+      const body = document.getElementById('cartBody');
+      const totalEl = document.getElementById('cartTotal');
+      const countEl = document.getElementById('cartCount');
 
-// ATUALIZAÇÃO DO CARRINHO E DO CONTADOR
-function renderCarrinho(){
-  const body = document.getElementById('cartBody');
-  const totalEl = document.getElementById('cartTotal');
-  const badge = document.getElementById('cartBadge');
+      const quantidadeTotal = carrinho.reduce(
+        (total, item) => total + Number(item.qtd),
+        0
+      );
 
-  const quantidadeTotal = carrinho.reduce((acc,item)=>acc+item.qtd,0);
-  badge.textContent = quantidadeTotal;
+      countEl.textContent = quantidadeTotal;
 
-  if(carrinho.length===0){
-    body.innerHTML = '<p class="cart-empty">Seu carrinho está vazio.</p>';
-    totalEl.textContent = CURRENCY.format(0);
-    return;
-  }
-
-  const list = document.createElement('div');
-  list.className = 'cart-items';
-
-  let total = 0;
-
-  carrinho.forEach((item,idx)=>{
-    const sub = Number(item.preco)*Number(item.qtd);
-    total += sub;
-
-    const li = document.createElement('div');
-    li.className = 'cart-item';
-
-    li.innerHTML =
-      '<div>'+
-        '<div><strong>'+item.nome+'</strong> — '+CURRENCY.format(item.preco)+' <small>/un</small></div>'+
-        '<small>Sabor: '+item.sabor+'</small>'+
-        '<div style="margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+
-          '<small>Qtd:</small>'+
-          '<input type="number" min="1" value="'+item.qtd+'" data-qtd="'+idx+'" style="width:80px;padding:6px 8px;border:1px solid #eee;border-radius:6px">'+
-          '<button class="btn btn-ghost" data-rem="'+idx+'">Remover</button>'+
-        '</div>'+
-      '</div>'+
-      '<div style="text-align:right"><div>'+CURRENCY.format(sub)+'</div></div>';
-
-    list.appendChild(li);
-  });
-
-  body.innerHTML = '';
-  body.appendChild(list);
-  totalEl.textContent = CURRENCY.format(total);
-
-  body.querySelectorAll('[data-rem]').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      const idx = parseInt(btn.getAttribute('data-rem'),10);
-      carrinho.splice(idx,1);
-      renderCarrinho();
-    });
-  });
-
-  body.querySelectorAll('[data-qtd]').forEach(inp=>{
-    inp.addEventListener('change',()=>{
-      const idx = parseInt(inp.getAttribute('data-qtd'),10);
-      const v = parseInt(inp.value || '0',10);
-
-      if(!v || v<1){
-        inp.value = carrinho[idx].qtd;
+      if (carrinho.length === 0) {
+        body.innerHTML = '<p class="cart-empty">Seu carrinho está vazio.</p>';
+        totalEl.textContent = CURRENCY.format(0);
         return;
       }
 
-      carrinho[idx].qtd = v;
-      renderCarrinho();
+      const list = document.createElement('div');
+      list.className = 'cart-items';
+
+      let total = 0;
+
+      carrinho.forEach((item, idx) => {
+        const sub = Number(item.preco) * Number(item.qtd);
+        total += sub;
+
+        const li = document.createElement('div');
+        li.className = 'cart-item';
+
+        li.innerHTML =
+          '<div>' +
+            '<div><strong>' + item.nome + '</strong> — ' +
+            CURRENCY.format(item.preco) + ' <small>/un</small></div>' +
+            '<small>Sabor: ' + item.sabor + '</small>' +
+            '<div style="margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
+              '<small>Qtd:</small>' +
+              '<input type="number" min="1" value="' + item.qtd +
+              '" data-qtd="' + idx +
+              '" style="width:80px;padding:6px 8px;border:1px solid #eee;border-radius:6px;">' +
+              '<button class="btn btn-ghost" data-rem="' + idx + '" type="button">Remover</button>' +
+            '</div>' +
+          '</div>' +
+          '<div style="text-align:right"><div>' + CURRENCY.format(sub) + '</div></div>';
+
+        list.appendChild(li);
+      });
+
+      body.innerHTML = '';
+      body.appendChild(list);
+      totalEl.textContent = CURRENCY.format(total);
+
+      body.querySelectorAll('[data-rem]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-rem'), 10);
+          carrinho.splice(idx, 1);
+          renderCarrinho();
+        });
+      });
+
+      body.querySelectorAll('[data-qtd]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          const idx = parseInt(inp.getAttribute('data-qtd'), 10);
+          const v = parseInt(inp.value || '0', 10);
+
+          if (!v || v < 1) {
+            inp.value = carrinho[idx].qtd;
+            return;
+          }
+
+          carrinho[idx].qtd = v;
+          renderCarrinho();
+        });
+      });
+    }
+
+    // ---- VALIDAÇÕES ----
+    function validarReferencia() {
+      const ref = document.getElementById('addrReferencia');
+      const err = document.getElementById('refError');
+      const ok = ref.value.trim().length > 0;
+
+      if (!ok) {
+        ref.classList.add('is-invalid');
+        err.style.display = 'block';
+      } else {
+        ref.classList.remove('is-invalid');
+        err.style.display = 'none';
+      }
+
+      return ok;
+    }
+
+    function validarEndereco() {
+      const endereco = document.getElementById('addrLogradouro');
+      const err = document.getElementById('enderecoError');
+      const ok = endereco.value.trim().length > 0;
+
+      if (!ok) {
+        endereco.classList.add('is-invalid');
+        err.style.display = 'block';
+      } else {
+        endereco.classList.remove('is-invalid');
+        err.style.display = 'none';
+      }
+
+      return ok;
+    }
+
+    function validarNumero() {
+      const numero = document.getElementById('addrNumero');
+      const err = document.getElementById('numeroError');
+      const ok = numero.value.trim().length > 0;
+
+      if (!ok) {
+        numero.classList.add('is-invalid');
+        err.style.display = 'block';
+      } else {
+        numero.classList.remove('is-invalid');
+        err.style.display = 'none';
+      }
+
+      return ok;
+    }
+
+    function validarNomeCliente() {
+      const nome = document.getElementById('clienteNome');
+      const err = document.getElementById('clienteNomeError');
+      const ok = nome.value.trim().length > 0;
+
+      if (!ok) {
+        nome.classList.add('is-invalid');
+        err.style.display = 'block';
+      } else {
+        nome.classList.remove('is-invalid');
+        err.style.display = 'none';
+      }
+
+      return ok;
+    }
+
+    document.getElementById('clienteNome').addEventListener('input', validarNomeCliente);
+    document.getElementById('addrReferencia').addEventListener('input', validarReferencia);
+    document.getElementById('addrLogradouro').addEventListener('input', validarEndereco);
+    document.getElementById('addrNumero').addEventListener('input', validarNumero);
+
+    // ---- FINALIZAR PEDIDO NO WHATSAPP ----
+    function finalizarWhatsApp() {
+      if (carrinho.length === 0) {
+        alert('Seu carrinho está vazio.');
+        return;
+      }
+
+      const okNome = validarNomeCliente();
+      const okEndereco = validarEndereco();
+      const okNumero = validarNumero();
+      const okRef = validarReferencia();
+
+      if (!okNome) {
+        document.getElementById('clienteNome').focus();
+        return;
+      }
+
+      if (!okEndereco) {
+        document.getElementById('addrLogradouro').focus();
+        return;
+      }
+
+      if (!okNumero) {
+        document.getElementById('addrNumero').focus();
+        return;
+      }
+
+      if (!okRef) {
+        document.getElementById('addrReferencia').focus();
+        return;
+      }
+
+      const nomeCliente = document.getElementById('clienteNome').value.trim();
+      const end = document.getElementById('addrLogradouro').value.trim();
+      const num = document.getElementById('addrNumero').value.trim();
+      const ref = document.getElementById('addrReferencia').value.trim();
+
+      // Agrupa os itens por nome de produto.
+      const agrupados = {};
+
+      carrinho.forEach(item => {
+        if (!agrupados[item.nome]) agrupados[item.nome] = [];
+        agrupados[item.nome].push(item);
+      });
+
+      const linhas = [];
+
+      linhas.push('🍨 *Pedido – Italiana Sorvetes*');
+      linhas.push('----------------------');
+
+      Object.keys(agrupados).forEach(nome => {
+        linhas.push(`*${nome}*`);
+
+        agrupados[nome].forEach(item => {
+          linhas.push(`- ${item.sabor}: ${item.qtd} cx`);
+        });
+
+        linhas.push('');
+      });
+
+      linhas.push('----------------------');
+
+      const total = carrinho.reduce(
+        (acc, i) => acc + Number(i.preco) * Number(i.qtd),
+        0
+      );
+
+      linhas.push(`💰 *Total do pedido:* ${CURRENCY.format(total)}`);
+      linhas.push('');
+      linhas.push('📦 *Dados de entrega*');
+      linhas.push(`   • Endereço: ${end}`);
+      linhas.push(`   • Número: ${num}`);
+      linhas.push(`   • Referência: ${ref}`);
+      linhas.push('----------------------');
+      linhas.push(`🙋 *Cliente*: ${nomeCliente}`);
+
+      const msg = encodeURIComponent(linhas.join('\n'));
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+      window.open(url, '_blank');
+    }
+
+    document.getElementById('checkout').addEventListener('click', finalizarWhatsApp);
+
+    // ---- LIMPAR CARRINHO ----
+    document.getElementById('clearCart').addEventListener('click', () => {
+      if (carrinho.length === 0) return;
+
+      if (confirm('Deseja realmente limpar todos os itens do carrinho?')) {
+        carrinho = [];
+        renderCarrinho();
+      }
     });
-  });
-}
 
-// VALIDAÇÕES
-function validarCampo(id,errorId){
-  const campo = document.getElementById(id);
-  const erro = document.getElementById(errorId);
-  const ok = campo.value.trim().length>0;
-
-  campo.classList.toggle('is-invalid',!ok);
-  erro.style.display = ok?'none':'block';
-
-  return ok;
-}
-
-function validarReferencia(){
-  return validarCampo('addrReferencia','refError');
-}
-
-function validarEndereco(){
-  return validarCampo('addrLogradouro','enderecoError');
-}
-
-function validarNumero(){
-  return validarCampo('addrNumero','numeroError');
-}
-
-function validarNomeCliente(){
-  return validarCampo('clienteNome','clienteNomeError');
-}
-
-document.getElementById('clienteNome')
-  .addEventListener('input',validarNomeCliente);
-
-document.getElementById('addrReferencia')
-  .addEventListener('input',validarReferencia);
-
-// FINALIZAÇÃO PELO WHATSAPP
-function finalizarWhatsApp(){
-  if(carrinho.length===0){
-    alert('Seu carrinho está vazio.');
-    return;
-  }
-
-  const okNome = validarNomeCliente();
-  const okEndereco = validarEndereco();
-  const okNumero = validarNumero();
-  const okRef = validarReferencia();
-
-  if(!okNome){
-    document.getElementById('clienteNome').focus();
-    return;
-  }
-
-  if(!okEndereco){
-    document.getElementById('addrLogradouro').focus();
-    return;
-  }
-
-  if(!okNumero){
-    document.getElementById('addrNumero').focus();
-    return;
-  }
-
-  if(!okRef){
-    document.getElementById('addrReferencia').focus();
-    return;
-  }
-
-  const nomeCliente = document.getElementById('clienteNome').value.trim();
-  const end = document.getElementById('addrLogradouro').value.trim();
-  const num = document.getElementById('addrNumero').value.trim();
-  const ref = document.getElementById('addrReferencia').value.trim();
-
-  const agrupados = {};
-
-  carrinho.forEach(item=>{
-    if(!agrupados[item.nome]) agrupados[item.nome] = [];
-    agrupados[item.nome].push(item);
-  });
-
-  const linhas = [];
-
-  linhas.push('🍨 *Pedido – Italiana Sorvetes*');
-  linhas.push('----------------------');
-
-  Object.keys(agrupados).forEach(nome=>{
-    linhas.push('*'+nome+'*');
-
-    agrupados[nome].forEach(item=>{
-      linhas.push('- '+item.sabor+': '+item.qtd+' un.');
-    });
-
-    linhas.push('');
-  });
-
-  linhas.push('----------------------');
-
-  const total = carrinho.reduce(
-    (acc,i)=>acc+Number(i.preco)*Number(i.qtd),0
-  );
-
-  linhas.push('💰 *Total do pedido:* '+CURRENCY.format(total));
-  linhas.push('');
-  linhas.push('📦 *Dados de entrega*');
-  linhas.push('   • Endereço: '+end);
-  linhas.push('   • Número: '+num);
-  linhas.push('   • Referência: '+ref);
-  linhas.push('----------------------');
-  linhas.push('🙋 *Cliente*: '+nomeCliente);
-
-  const msg = encodeURIComponent(linhas.join('\n'));
-  const url = 'https://wa.me/'+WHATSAPP_NUMBER+'?text='+msg;
-
-  window.open(url,'_blank');
-}
-
-document.getElementById('checkout')
-  .addEventListener('click',finalizarWhatsApp);
-
-document.getElementById('clearCart')
-  .addEventListener('click',()=>{
-    carrinho = [];
+    // ---- INICIALIZAÇÃO ----
+    renderProdutos();
     renderCarrinho();
-  });
-
-// INICIALIZAÇÃO
-renderProdutos();
-renderCarrinho();
-
-console.table(imagens);
-</script>
+  </script>
 
 </body>
 </html>
